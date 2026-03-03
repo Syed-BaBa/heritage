@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop All Collection | Mehran Sindh</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Main Header -->
+    <header id="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">
+                <img src="logo.png" alt="Mehran Sindh Logo" style="height: 60px; width: auto;">
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html" style="color: var(--royal-gold)">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Search for Ajrak, Topi, etc...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <nav class="user-nav">
+                <a href="#"><i class="fa-regular fa-heart"></i></a>
+                <a href="#" class="cart-trigger">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count">2</span>
+                </a>
+                <a href="#"><i class="fa-regular fa-user"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Shop Hero Slider -->
+    <section class="shop-hero">
+        <div class="slider-container">
+            <div class="slide active">
+                <img src="shop-hero-1.jpg" alt="Sindhi Handicrafts">
+                <div class="slide-content">
+                    <span class="badge">New Arrivals</span>
+                    <h1 class="serif-font">Sindhi Handicrafts</h1>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="shop-hero-2.jpg" alt="Heritage Decor">
+                <div class="slide-content">
+                    <span class="badge">Traditional Decor</span>
+                    <h1 class="serif-font">Heritage Charpais & Rillis</h1>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="shop-hero-3.jpg" alt="Mirror Work">
+                <div class="slide-content">
+                    <span class="badge">Signature Crafts</span>
+                    <h1 class="serif-font">Exquisite Mirror Work</h1>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="shop-hero-4.jpg" alt="Artisan Spotlight">
+                <div class="slide-content">
+                    <span class="badge">Meet the Makers</span>
+                    <h1 class="serif-font">Jhandi & Lacquer Art</h1>
+                </div>
+            </div>
+
+            <!-- Slider Arrows -->
+            <button class="slider-arrow prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="slider-arrow next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <div style="padding: 3rem 0;">
+        <div class="section-header">
+            <span class="badge">Mehran Sindh Store</span>
+            <h2 class="serif-font">Complete Heritage Collection</h2>
+        </div>
+    </div>
+
+    <!-- Main Shop Layout -->
+    <main class="container main-layout" style="margin-bottom: 5rem;">
+        <aside class="sidebar-filters">
+            <div class="filter-group">
+                <h4>Categories</h4>
+                <div class="filter-options">
+                    <label class="checkbox-label"><input type="checkbox" checked onchange="filterByCategory('all')"> All
+                        Collections</label>
+                    <label class="checkbox-label"><input type="checkbox" onchange="filterByCategory('Ajrak')"> Ajrak
+                        Heritage</label>
+                    <label class="checkbox-label"><input type="checkbox" onchange="filterByCategory('Topi')"> Sindhi
+                        Topi</label>
+                    <label class="checkbox-label"><input type="checkbox" onchange="filterByCategory('Jewelry')">
+                        Traditional Jewelry</label>
+                    <label class="checkbox-label"><input type="checkbox" onchange="filterByCategory('Bags')">
+                        Handcrafted Bags</label>
+                </div>
+            </div>
+        </aside>
+
+        <section class="shop-content">
+            <div class="product-grid" id="productGrid">
+                <!-- Product 1: Ajrak -->
+                <div class="product-card" data-name="Premium Silk Ajrak Shawl" data-category="Ajrak" data-price="8500">
+                    <div class="product-image-box">
+                        <img src="sindhi-shawl.jpg" alt="Ajrak">
+                        <span class="label label-bestseller">Must Have</span>
+                        <button class="wishlist-btn"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="product-details">
+                        <span class="p-category">Ajrak Prints</span>
+                        <h3 class="p-name serif-font">Premium Silk Ajrak Shawl</h3>
+                        <div class="p-price">Rs. 8,500</div>
+                        <button class="btn btn-primary btn-sm" style="width: 100%;"
+                            onclick="openOrderForm('Premium Silk Ajrak Shawl', 8500)">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Topi -->
+                <div class="product-card" data-name="Royal Mirror Work Topi" data-category="Topi" data-price="3200">
+                    <div class="product-image-box">
+                        <img src="blue-sindhi-topi.jpg" alt="Topi">
+                        <button class="wishlist-btn"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="product-details">
+                        <span class="p-category">Sindhi Topi</span>
+                        <h3 class="p-name serif-font">Royal Mirror Work Topi</h3>
+                        <div class="p-price">Rs. 3,200</div>
+                        <button class="btn btn-primary btn-sm" style="width: 100%;"
+                            onclick="openOrderForm('Royal Mirror Work Topi', 3200)">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Jewelry -->
+                <div class="product-card" data-name="Traditional Silver Gangan" data-category="Jewelry"
+                    data-price="12500">
+                    <div class="product-image-box">
+                        <img src="sindhi-kangan.jpg" alt="Jewelry">
+                        <button class="wishlist-btn"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="product-details">
+                        <span class="p-category">Silver Crafts</span>
+                        <h3 class="p-name serif-font">Traditional Silver Gangan</h3>
+                        <div class="p-price">Rs. 12,500</div>
+                        <button class="btn btn-primary btn-sm" style="width: 100%;"
+                            onclick="openOrderForm('Traditional Silver Gangan', 12500)">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Product 4: Bag -->
+                <div class="product-card" data-name="Handcrafted Welan Bag" data-category="Bags" data-price="4500">
+                    <div class="product-image-box">
+                        <img src="sindhi-bags.jpg" alt="Bag">
+                        <button class="wishlist-btn"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="product-details">
+                        <span class="p-category">Sindhi Bags</span>
+                        <h3 class="p-name serif-font">Handcrafted Welan Bag</h3>
+                        <div class="p-price">Rs. 4,500</div>
+                        <button class="btn btn-primary btn-sm" style="width: 100%;"
+                            onclick="openOrderForm('Handcrafted Welan Bag', 4500)">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Product 5: Patka -->
+                <div class="product-card" data-name="Sindhi Silk Patka" data-category="Embroidery" data-price="6200">
+                    <div class="product-image-box">
+                        <img src="sindhi-patko.jpg" alt="Patka">
+                        <button class="wishlist-btn"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="product-details">
+                        <span class="p-category">Artisanal Wear</span>
+                        <h3 class="p-name serif-font">Sindhi Silk Patka</h3>
+                        <div class="p-price">Rs. 6,200</div>
+                        <button class="btn btn-primary btn-sm" style="width: 100%;"
+                            onclick="openOrderForm('Sindhi Silk Patka', 6200)">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- Product 6: Ajrak Cotton -->
+                <div class="product-card" data-name="Classic Cotton Ajrak" data-category="Ajrak" data-price="2500">
+                    <div class="product-image-box">
+                        <img src="sindhi-shawl.jpg" alt="Ajrak Cotton">
+                        <button class="wishlist-btn"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div class="product-details">
+                        <span class="p-category">Daily Wear</span>
+                        <h3 class="p-name serif-font">Classic Cotton Ajrak</h3>
+                        <div class="p-price">Rs. 2,500</div>
+                        <button class="btn btn-primary btn-sm" style="width: 100%;"
+                            onclick="openOrderForm('Classic Cotton Ajrak', 2500)">Order Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Order Modal (Standard) -->
+    <div id="orderModal" class="order-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeOrderModal()">&times;</button>
+            <div class="modal-header">
+                <h2 class="serif-font">Confirm Your Order</h2>
+            </div>
+            <form id="checkoutForm" class="order-form">
+                <div class="form-row">
+                    <div class="form-group"><label>Product Name</label><input type="text" id="orderProductName"
+                            readonly></div>
+                    <div class="form-group"><label>Unit Price</label><input type="text" id="orderUnitPrice" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Quantity</label><input type="number" id="orderQuantity" min="1"
+                            value="1" oninput="calculateTotal()"></div>
+                    <div class="form-group"><label>Total</label><input type="text" id="orderTotalAmount" readonly></div>
+                </div>
+                <div class="form-group"><label>WhatsApp Number</label><input type="tel" id="customerWhatsApp"
+                        placeholder="e.g. 03113148194" required></div>
+                <div class="form-group"><label>Shipping Address</label><textarea id="customerAddress" rows="3"
+                        required></textarea></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm via WhatsApp (COD)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-top">
+            <div class="footer-links">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="about.html">About Mehran Sindh</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
